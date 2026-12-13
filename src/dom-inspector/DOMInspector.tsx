@@ -14,13 +14,22 @@ const domIterator = function* (data: any) {
       return;
     }
 
+    // Surface the shadow tree as a #shadow-root node, like DevTools.
+    // Closed shadow roots are unreachable (data.shadowRoot is null).
+    if (data.shadowRoot) {
+      yield {
+        name: '#shadow-root',
+        data: data.shadowRoot,
+      };
+    }
+
     for (let i = 0; i < data.childNodes.length; i++) {
       const node = data.childNodes[i];
 
       if (node.nodeType === Node.TEXT_NODE && node.textContent.trim().length === 0) continue;
 
       yield {
-        name: `${node.tagName}[${i}]`,
+        name: `${node.tagName ?? node.nodeName}[${i}]`,
         data: node,
       };
     }
