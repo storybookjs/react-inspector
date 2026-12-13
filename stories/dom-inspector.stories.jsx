@@ -88,3 +88,18 @@ export const DocumentFragmentNode = {
   name: 'Document Fragment Node',
   render: () => <Inspector data={document.createElement('template').content} />,
 };
+
+export const ShadowRootNode = {
+  name: 'Shadow Root Node',
+  render: () => {
+    const host = document.createElement('div');
+    const shadowRoot = host.attachShadow({ mode: 'open' });
+    const span = document.createElement('span');
+    span.textContent = 'inside shadow';
+    shadowRoot.appendChild(span);
+    const em = document.createElement('em');
+    em.textContent = 'light DOM';
+    host.appendChild(em);
+    return <Inspector expandLevel={3} data={host} />;
+  },
+};

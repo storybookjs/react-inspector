@@ -98,6 +98,15 @@ export const DOMNodePreview: FC<any> = ({ isCloseTag, data, expanded }) => {
     case Node.DOCUMENT_NODE:
       return <span>{data.nodeName}</span>;
     case Node.DOCUMENT_FRAGMENT_NODE:
+      // ShadowRoot is a DocumentFragment with a host element.
+      if (data.host) {
+        return (
+          <span style={styles.htmlComment}>
+            {`#shadow-root (${data.mode})`}
+            {!expanded && '…'}
+          </span>
+        );
+      }
       return <span>{data.nodeName}</span>;
     default:
       return <span>{nameByNodeType[data.nodeType]}</span>;
